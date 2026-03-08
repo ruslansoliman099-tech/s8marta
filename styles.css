@@ -1,0 +1,384 @@
+.confetti {
+    position: fixed;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    background-color:  rgb(255,111,183);
+    opacity: 0.8;
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+    animation-name: fall;
+    animation-timing-function: linear;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    100%{
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+/* styles.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', 'Arial', sans-serif;
+    background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 50%, #fad0c4 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Весенний фон с цветами */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.2"><path d="M20,30 Q25,15 30,30 T40,30" stroke="%23ff69b4" fill="none" stroke-width="2"/><circle cx="25" cy="18" r="3" fill="%23ffb6c1"/><circle cx="30" cy="18" r="3" fill="%23ffb6c1"/><circle cx="35" cy="18" r="3" fill="%23ffb6c1"/></svg>');
+    background-repeat: repeat;
+    background-size: 150px 150px;
+    pointer-events: none;
+    z-index: 0;
+    animation: moveBackground 30s linear infinite;
+}
+
+@keyframes moveBackground {
+    0% { background-position: 0 0; }
+    100% { background-position: 300px 300px; }
+}
+
+
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Контейнер для формы */
+body > *:not(script):not(.confetti) {
+    position: relative;
+    z-index: 20;
+}
+
+input, select, button {
+    font-size: 1.3em;
+    padding: 15px 25px;
+    margin: 10px 0;
+    border-radius: 50px;
+    border: 3px solid #ffb6c1;
+    outline: none;
+    width: 350px;
+    max-width: 90%;
+    transition: all 0.3s ease;
+    display: block;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+}
+
+input {
+    background: #fff0f5;
+    border: 3px solid #ffb6c1;
+}
+
+input:focus {
+    border-color: #ff1493;
+    box-shadow: 0 0 20px #ff69b4;
+    transform: scale(1.02);
+}
+
+input::placeholder {
+    color: #ff69b4;
+    font-style: italic;
+}
+
+select {
+    background: #fff0f5;
+    cursor: pointer;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%23ff1493" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 20px;
+}
+
+select:hover {
+    background-color: #ffe4ec;
+    border-color: #ff1493;
+}
+
+button {
+    background: linear-gradient(45deg, #ff1493, #ff69b4);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    font-size: 1.5em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+    width: auto;
+    min-width: 250px;
+    margin: 20px auto;
+}
+
+button::before {
+    content: "🌷🌹🌸";
+    position: absolute;
+    left: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: left 0.5s ease;
+    font-size: 24px;
+}
+
+button:hover::before {
+    left: 20px;
+}
+
+button::after {
+    content: "🌺🌼💐";
+    position: absolute;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: right 0.5s ease;
+    font-size: 24px;
+}
+
+button:hover::after {
+    right: 20px;
+}
+
+button:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 10px 25px #ff1493;
+}
+
+#output {
+    margin-top: 30px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 80px 20px 80px 20px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 30px rgba(255, 20, 147, 0.3), inset 0 0 20px #fff;
+    border: 4px solid white;
+    position: relative;
+    z-index: 30;
+    font-size: 2em;
+    color: #d41d7c;
+    font-weight: bold;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    word-break: break-word;
+    animation: popUp 0.5s ease-out;
+}
+
+@keyframes popUp {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-5deg);
+    }
+    80% {
+        transform: scale(1.1) rotate(2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+#output::before {
+    content: "💮";
+    font-size: 50px;
+    position: absolute;
+    top: -25px;
+    left: -10px;
+    transform: rotate(-15deg);
+    filter: drop-shadow(0 5px 5px rgba(255,105,180,0.5));
+}
+
+#output::after {
+    content: "🌸";
+    font-size: 50px;
+    position: absolute;
+    bottom: -25px;
+    right: -10px;
+    transform: rotate(15deg);
+    filter: drop-shadow(0 5px 5px rgba(255,105,180,0.5));
+}
+
+/* Стили для конфетти (улучшенные) */
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 15px;
+    height: 25px;
+    background: linear-gradient(135deg, #ff69b4, #ffb6c1, #ffd700, #ffa07a);
+    opacity: 0.9;
+    z-index: 9999;
+    pointer-events: none;
+    animation: fall linear forwards;
+    border-radius: 30% 70% 50% 50% / 30% 50% 50% 70%;
+    box-shadow: 0 0 10px #fff;
+}
+
+.confetti:nth-child(odd) {
+    background: linear-gradient(135deg, #f06292, #ba68c8, #ffd54f);
+    border-radius: 50% 50% 30% 70% / 60% 40% 60% 40%;
+    width: 12px;
+    height: 20px;
+}
+
+.confetti:nth-child(3n) {
+    background: linear-gradient(135deg, #4fc3f7, #81c784, #ffb74d);
+    border-radius: 40% 60% 60% 40% / 50% 40% 60% 50%;
+    width: 18px;
+    height: 15px;
+}
+
+.confetti:nth-child(5n+2) {
+    background: #ffb6c1;
+    transform: rotate(45deg);
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg) scale(0.2);
+        opacity: 0;
+    }
+}
+
+/* Декоративные цветы по углам */
+.corner-flower {
+    position: fixed;
+    font-size: 60px;
+    z-index: 5;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.corner-flower:nth-child(1) {
+    top: 20px;
+    left: 20px;
+    animation: rotate 10s linear infinite;
+}
+
+.corner-flower:nth-child(2) {
+    top: 20px;
+    right: 20px;
+    animation: rotate 12s linear infinite reverse;
+}
+
+.corner-flower:nth-child(3) {
+    bottom: 20px;
+    left: 20px;
+    animation: rotate 8s linear infinite;
+}
+
+.corner-flower:nth-child(4) {
+    bottom: 20px;
+    right: 20px;
+    animation: rotate 15s linear infinite reverse;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.2em;
+    }
+    
+    input, select, button {
+        font-size: 1.1em;
+        padding: 12px 20px;
+    }
+    
+    button {
+        min-width: 200px;
+    }
+    
+    #output {
+        font-size: 1.5em;
+        padding: 20px;
+    }
+    
+    .corner-flower {
+        font-size: 40px;
+    }
+}
+
+/* Добавляем рамку-украшение для всей страницы */
+.page-decoration {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 3px dashed #ffb6c1;
+    border-radius: 50px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.3;
+}
+
+/* Стиль для пустого поля ввода */
+input:invalid {
+    border-color: #ff69b4;
+    animation: shake 0.2s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Стили для ссылок (если появятся) */
+a {
+    color: #ff1493;
+    text-decoration: none;
+    border-bottom: 2px dotted #ff69b4;
+}
+
+a:hover {
+    color: #c71585;
+    border-bottom-style: solid;
+}
+
+/* Украшаем выделение текста */
+::selection {
+    background: #ffb7b7;
+    color: #8b1e4a;
+}
+
+::-moz-selection {
+    background: #ffb7b7;
+    color: #8b1e4a;
+}
